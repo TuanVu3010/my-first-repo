@@ -147,3 +147,73 @@ body {
 *   `background-color: #fff;`: Tô nền màu trắng cho tờ giấy CV.
 *   `box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);`: Đổ bóng mờ (lệch ngang `0`, lệch dọc `4px`, độ nhòe `12px`, màu đen mờ 10%) tạo hiệu ứng tờ giấy nổi trên nền xám.
 *   `padding-bottom: 30px;`: Tạo khoảng trống `30px` ở cạnh đáy tờ CV.
+
+2. Phần đầu CV (.top-box, .avatar, .user-info)
+
+css .top-box { display: flex; align-items: center; padding: 40px 50px 25px; gap: 35px; } 
+• display: flex;: Kích hoạt Flexbox để xếp .avatar và .user-info nằm ngang hàng nhau.
+• align-items: center;: Căn giữa ảnh đại diện và khối chữ theo chiều dọc (trục phụ).
+• padding: 40px 50px 25px;: Viết tắt 3 giá trị: Trên 40px - Trái/Phải 50px - Dưới 25px.
+• gap: 35px;: Tạo khoảng cách 35px chính xác giữa ảnh đại diện và khối thông tin chữ.
+css .avatar { width: 145px; height: 145px; border-radius: 50%; object-fit: cover; background-color: #ddd; } 
+• width: 145px; & height: 145px;: Khóa kích thước ảnh thành hình vuông 145x145px.
+• border-radius: 50%;: Bo cong 4 góc 50% để biến hình vuông thành hình tròn tuyệt đối.
+• object-fit: cover;: Giữ nguyên tỷ lệ gốc của ảnh, phóng to/cắt gọn phần rìa cho vừa khung tròn mà không làm méo hay dẹt khuôn mặt.
+• background-color: #ddd;: Màu nền xám giữ chỗ trong trường hợp chưa chèn file ảnh thật.
+css .user-info { flex: 1; } 
+• flex: 1;: Cho phép khối .user-info tự động giãn ra chiếm toàn bộ phần chiều ngang còn thừa bên cạnh ảnh đại diện.
+
+3. Tên, Chức danh & Thông tin liên hệ (h1, .job, .line)
+
+css h1 { font-size: 32px; color: #213547; } 
+• font-size: 32px;: Đặt cỡ chữ lớn nhất trang cho họ tên ứng viên.
+• color: #213547;: Tô màu xanh đen trầm hiện đại.
+css .job { font-size: 16px; font-weight: bold; color: #555; padding-bottom: 10px; margin-bottom: 15px; border-bottom: 1px solid #d1d5db; } 
+• font-size: 16px; & font-weight: bold;: Cỡ chữ bằng một nửa tên chính và in đậm để phân cấp thông tin.
+• color: #555;: Màu xám trung tính, dịu hơn màu của h1.
+• padding-bottom: 10px;: Tạo khoảng thở 10px từ chân chữ xuống đường kẻ ngang.
+• margin-bottom: 15px;: Đẩy cụm thông tin liên hệ bên dưới lùi xa đường kẻ ngang 15px.
+• border-bottom: 1px solid #d1d5db;: Kẻ đường viền dưới dày 1px, nét liền (solid), màu xám nhạt.
+css .line { display: flex; flex-wrap: wrap; gap: 20px; font-size: 13.5px; margin-bottom: 6px; } 
+• display: flex;: Xếp các cụm <span> nằm ngang hàng trên một dòng.
+• flex-wrap: wrap;: Cho phép các cụm <span> tự động rớt xuống dòng dưới nếu dòng quá dài, tránh tràn khung.
+• gap: 20px;: Tạo khoảng cách 20px đều nhau giữa các cụm thông tin.
+• font-size: 13.5px;: Cỡ chữ nhỏ gọn cho thông tin liên hệ.
+• margin-bottom: 6px;: Khoảng cách 6px giữa các hàng thông tin.
+css .line strong { color: #1f2937; } 
+• .line strong: Bộ chọn con cháu, chỉ nhắm vào thẻ <strong> (các nhãn như Ngày sinh:, SĐT:, Email:) nằm bên trong .line.
+• color: #1f2937;: Tô màu xám than đậm giúp phần nhãn nổi bật rõ nét hơn phần giá trị thông tin phía sau.
+
+4. Các mục nội dung chính (section, h2, .content)
+
+css section { margin-bottom: 20px; } 
+• margin-bottom: 20px;: Tạo khoảng cách 20px tách biệt giữa các chuyên mục lớn.
+css h2 { background-color: #f3f4f6; color: #2c3e50; text-align: center; font-size: 17px; padding: 8px 0; margin-bottom: 15px; } 
+• background-color: #f3f4f6;: Tô nền xám nhạt. Vì .cv-page không có padding ngang và h2 là thẻ block (rộng 100%) nên dải nền này kéo dài chạm sát 2 mép giấy.
+• color: #2c3e50;: Màu chữ xanh than đậm.
+• text-align: center;: Căn chữ tiêu đề vào chính giữa thanh ngang.
+• font-size: 17px;: Cỡ chữ tiêu đề mục.
+• padding: 8px 0;: Tạo độ dày trên/dưới 8px cho thanh nền xám (0 ở hai bên).
+• margin-bottom: 15px;: Đẩy phần nội dung bên dưới lùi xuống 15px.
+css .content { padding: 0 55px; font-size: 14px; } 
+• padding: 0 55px;: Thụt lề trái và phải 55px cho toàn bộ nội dung bên dưới tiêu đề, giúp chữ nằm gọn vào trong lòng tờ giấy.
+• font-size: 14px;: Cỡ chữ chuẩn của phần nội dung văn bản.
+css .content p { margin-bottom: 5px; } 
+• .content p: Chọn thẻ <p> bên trong .content, tạo khoảng cách dưới 5px giữa các đoạn văn (do đã reset margin: 0 ở đầu file).
+css .content ul { margin-left: 20px; margin-bottom: 8px; } 
+• margin-left: 20px;: Đẩy danh sách <ul> thụt vào 20px để các dấu chấm tròn đầu dòng nằm thẳng hàng với lề chữ (bù lại phần margin: 0 đã reset ở đầu file).
+• margin-bottom: 8px;: Tạo khoảng trống 8px phía dưới danh sách.
+
+5. Bố cục 2 cột & Chân trang (.row, .time, footer)
+
+css .row { display: flex; gap: 60px; } 
+• display: flex;: Xếp cột thời gian bên trái và cột nội dung bên phải nằm ngang hàng nhau.
+• gap: 60px;: Tạo khoảng cách 60px giữa 2 cột.
+css .time { width: 120px; flex-shrink: 0; color: #444; } 
+• width: 120px;: Cố định chiều rộng cột thời gian là 120px.
+• flex-shrink: 0;: Cấm Flexbox tự động bóp hẹp cột thời gian lại khi nội dung cột bên phải quá dài.
+• color: #444;: Màu chữ xám đậm cho mốc thời gian.
+css footer { text-align: right; padding: 20px 30px 0 0; font-size: 12px; color: #777; } 
+• text-align: right;: Căn dòng bản quyền sát về bên phải.
+• padding: 20px 30px 0 0;: Viết tắt 4 cạnh theo chiều kim đồng hồ: Trên 20px - Phải 30px - Dưới 0 - Trái 0.
+• font-size: 12px; & color: #777;: Cỡ chữ nhỏ và màu xám nhạt cho thông tin chân trang.
